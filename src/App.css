@@ -1,0 +1,133 @@
+:root {
+  --primary: #2563eb;
+  --dark: #0f172a;
+  --bg: #f8fafc;
+  --text-main: #1e293b;
+  --text-muted: #64748b;
+}
+
+body {
+  margin: 0;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  background: var(--bg);
+  color: var(--text-main);
+  line-height: 1.6;
+}
+
+/* HERO SECTION */
+.hero {
+  background: var(--dark);
+  color: white;
+  padding: 120px 20px;
+  text-align: center;
+  background-image: radial-gradient(circle at top right, #1e293b, #0f172a);
+}
+
+.hero h1 {
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  margin-bottom: 24px;
+}
+
+.hero p {
+  font-size: 1.25rem;
+  color: #94a3b8;
+  max-width: 600px;
+  margin: 0 auto 40px;
+}
+
+.hero button {
+  padding: 16px 32px;
+  font-size: 1rem;
+  font-weight: 600;
+  background: var(--primary);
+  border: none;
+  border-radius: 12px;
+  color: white;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0 10px 15px -3px rgba(37, 99, 235, 0.3);
+}
+
+.hero button:hover {
+  transform: translateY(-2px);
+  background: #1d4ed8;
+  box-shadow: 0 20px 25px -5px rgba(37, 99, 235, 0.4);
+}
+
+/* ROADMAP SECTION */
+.roadmap {
+  padding: 100px 20px;
+  max-width: 800px;
+  margin: auto;
+}
+
+.roadmap h2 {
+  text-align: center;
+  margin-bottom: 60px;
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: var(--dark); /* Ensures visibility */
+}
+
+.card {
+  background: white;
+  padding: 32px;
+  margin-bottom: 24px;
+  border-radius: 16px;
+  border: 1px solid #e2e8f0;
+  transition: transform 0.2s ease;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.card:hover {
+  transform: scale(1.02);
+  border-color: var(--primary);
+}
+
+.card h3 {
+  margin: 0;
+  font-size: 1.5rem;
+  color: var(--dark); /* Fixed visibility */
+}
+
+.card p {
+  margin: 0;
+  color: var(--text-muted);
+}
+
+/* RESOURCES */
+.resources {
+  background: #f1f5f9;
+  padding: 80px 20px;
+  text-align: center;
+}
+
+.resource-btn {
+  margin: 10px;
+  padding: 14px 28px;
+  background: #059669;
+  font-weight: 600;
+  border: none;
+  border-radius: 10px;
+  color: white;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.resource-btn:hover {
+  background: #047857;
+  opacity: 0.9;
+}
+
+/* FOOTER */
+footer {
+  background: var(--dark);
+  color: #94a3b8;
+  text-align: center;
+  padding: 40px 20px;
+  font-size: 0.9rem;
+}
