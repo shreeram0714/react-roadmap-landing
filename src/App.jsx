@@ -1,70 +1,114 @@
-import { useRef } from "react"; // Import useRef
+import { useRef, useEffect } from "react";
 import "./App.css";
 
 function App() {
-  // 1. Create a reference for the roadmap section
   const roadmapRef = useRef(null);
 
-  // 2. Function to handle the smooth scroll
   const scrollToRoadmap = () => {
     roadmapRef.current?.scrollIntoView({ behavior: "smooth" });
   };
 
+  // Simple fade-in animation on scroll
+  useEffect(() => {
+    const elements = document.querySelectorAll(".fade-in");
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("show");
+          }
+        });
+      },
+      { threshold: 0.2 }
+    );
+
+    elements.forEach((el) => observer.observe(el));
+  }, []);
+
   return (
     <div className="container">
+      {/* HERO */}
       <section className="hero">
-        <h1>Complete React Roadmap for Beginners 2026</h1>
-        <p>
-          Follow this step-by-step learning path to become a frontend or full
-          stack developer.
-        </p>
-        {/* 3. Attach the function to the button */}
-        <button onClick={scrollToRoadmap}>Start Learning</button>
+        <div className="hero-content fade-in">
+          <h1>
+            Master React in 2026
+            <span> The Complete Beginner Roadmap</span>
+          </h1>
+          <p>
+            A structured, step-by-step guide to becoming a confident
+            frontend or full stack developer.
+          </p>
+          <button onClick={scrollToRoadmap}>Start Learning</button>
+        </div>
       </section>
 
-      {/* 4. Attach the ref to this section */}
-      <section className="roadmap" ref={roadmapRef}>
+      {/* STATS SECTION */}
+      <section className="stats fade-in">
+        <div className="stat">
+          <h3>6+</h3>
+          <p>Core Learning Steps</p>
+        </div>
+        <div className="stat">
+          <h3>10+</h3>
+          <p>Projects to Build</p>
+        </div>
+        <div className="stat">
+          <h3>2026</h3>
+          <p>Updated Learning Path</p>
+        </div>
+      </section>
+
+      {/* ROADMAP */}
+      <section className="roadmap fade-in" ref={roadmapRef}>
         <h2>Step-by-Step Roadmap</h2>
 
-        <div className="card">
-          <h3>1. Learn HTML</h3>
-          <p>Understand structure of web pages and semantic elements.</p>
-        </div>
-
-        <div className="card">
-          <h3>2. Learn CSS</h3>
-          <p>Master layouts, Flexbox, Grid, and responsive design.</p>
-        </div>
-
-        <div className="card">
-          <h3>3. Learn JavaScript</h3>
-          <p>Focus on ES6+, DOM manipulation, and async concepts.</p>
-        </div>
-
-        <div className="card">
-          <h3>4. React Basics</h3>
-          <p>Components, props, state, and project structure.</p>
-        </div>
-
-        <div className="card">
-          <h3>5. Hooks</h3>
-          <p>useState, useEffect, useContext, and custom hooks.</p>
-        </div>
-
-        <div className="card">
-          <h3>6. Build Projects</h3>
-          <p>Todo app, weather app, blog app, and portfolio.</p>
+        <div className="cards">
+          <div className="card">
+            <h3>1. HTML</h3>
+            <p>Learn structure, forms, semantic elements.</p>
+          </div>
+          <div className="card">
+            <h3>2. CSS</h3>
+            <p>Flexbox, Grid, Responsive design mastery.</p>
+          </div>
+          <div className="card">
+            <h3>3. JavaScript</h3>
+            <p>ES6+, DOM, async, API calls.</p>
+          </div>
+          <div className="card">
+            <h3>4. React Basics</h3>
+            <p>Components, props, state, lifecycle.</p>
+          </div>
+          <div className="card">
+            <h3>5. Hooks</h3>
+            <p>useState, useEffect, custom hooks.</p>
+          </div>
+          <div className="card">
+            <h3>6. Projects</h3>
+            <p>Build real apps & portfolio projects.</p>
+          </div>
         </div>
       </section>
 
-      <section className="resources">
+      {/* RESOURCES */}
+      <section className="resources fade-in">
         <h2>Recommended Resources</h2>
-        <button className="resource-btn">Best React Course</button>
-        <button className="resource-btn">Best Hosting for Practice</button>
+        <div className="resource-cards">
+          <div className="resource-card">
+            <h3>Best React Course</h3>
+            <p>Structured course to master React fast.</p>
+            <a href="#" target="_blank">Explore Course →</a>
+          </div>
+          <div className="resource-card">
+            <h3>Hosting for Practice</h3>
+            <p>Deploy your projects easily & affordably.</p>
+            <a href="#" target="_blank">Get Hosting →</a>
+          </div>
+        </div>
       </section>
 
       <footer>
-        <p>© 2026 CodeWithShree | Built with React</p>
+        © 2026 CodeWithShree • Built with React • Designed for Growth
       </footer>
     </div>
   );
